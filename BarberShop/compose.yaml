@@ -1,0 +1,43 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: barbearia-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: barbearia
+      POSTGRES_USER: ${DB_USERNAME:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-postgres}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME:-postgres} -d barbearia"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - barbearia-net
+
+  app:
+    build: .
+    container_name: barbearia-app
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/barbearia
+      SPRING_DATASOURCE_USERNAME: ${DB_USERNAME:-postgres}
+      SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD:-postgres}
+    networks:
+      - barbearia-net
+
+volumes:
+  postgres_data:
+
+networks:
+  barbearia-net:
+    driver: bridge
