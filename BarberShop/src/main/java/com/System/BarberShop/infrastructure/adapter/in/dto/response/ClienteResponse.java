@@ -7,8 +7,8 @@ import java.util.UUID;
 @Setter
 public class ClienteResponse {
     private UUID clienteId;
-    private String clienteNome;
-    private String clienteTelefone;
-    private String clienteEmail;
+    private String nome;
+    private String telefone;
+    private String email;
     private boolean activeStatus;
 }

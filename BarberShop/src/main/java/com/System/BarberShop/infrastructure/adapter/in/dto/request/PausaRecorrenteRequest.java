@@ -1,7 +1,4 @@
 package com.System.BarberShop.infrastructure.adapter.in.dto.request;
-import jakarta.persistence.ElementCollection;
-import jakarta.persistence.EnumType;
-import jakarta.persistence.Enumerated;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
@@ -16,13 +13,17 @@ import java.util.UUID;
 @Builder
 @Getter
 @Setter
-public class PausasRecorrenteUpdate {
-    @NotNull
-    private UUID pausasId;
+public class PausaRecorrenteRequest {
     @Size(max = 200, message = "O limite máximo de caracteres é 200")
     private String motivo;
+    @NotNull
+    private UUID funcionarioId;
+    @NotNull
     private Boolean status;
+    @NotNull
     private LocalTime horaInicioRecorrente;
+    @NotNull
     private LocalTime horaFimRecorrente;
+    @NotEmpty
     private List<DayOfWeek> diasRecorrentes;
 }

@@ -24,15 +24,15 @@ public class Funcionario {
     @Column(name = "funcionario_id", unique = true, nullable = false)
     private UUID funcionarioId;
 
-    @Column(name = "funcionario_nome", nullable = false)
-    private String funcionarioNome;
+    @Column(name = "nome", nullable = false)
+    private String nome;
 
-    @Column(name = "funcionario_telefone", unique = true, nullable = false)
-    private String funcionarioTelefone;
+    @Column(name = "telefone", unique = true, nullable = false)
+    private String telefone;
 
     @Email
-    @Column(name = "funcionario_email", unique = true, nullable = false)
-    private String funcionarioEmail;
+    @Column(name = "email", unique = true, nullable = false)
+    private String email;
 
     @Column(name = "active_status", nullable = false)
     private boolean activeStatus;

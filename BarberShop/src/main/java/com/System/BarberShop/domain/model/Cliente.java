@@ -24,15 +24,15 @@ public class Cliente {
     @Column(name = "cliente_id", nullable = false)
     private UUID clienteId;
 
-    @Column(name = "cliente_nome", nullable = false)
-    private String clienteNome;
+    @Column(name = "nome", nullable = false)
+    private String nome;
 
-    @Column(name = "cliente_telefone", unique = true, nullable = false)
-    private String clienteTelefone;
+    @Column(name = "telefone", unique = true, nullable = false)
+    private String telefone;
 
     @Email
-    @Column(name = "cliente_email", unique = true, nullable = false)
-    private String clienteEmail;
+    @Column(name = "email", unique = true, nullable = false)
+    private String email;
 
     @Column(name = "active_status", nullable = false)
     private boolean activeStatus;

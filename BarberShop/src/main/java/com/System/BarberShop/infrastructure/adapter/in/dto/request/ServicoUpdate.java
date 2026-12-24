@@ -1,5 +1,4 @@
 package com.System.BarberShop.infrastructure.adapter.in.dto.request;
-import jakarta.persistence.criteria.CriteriaBuilder;
 import jakarta.validation.constraints.NotNull;
 import lombok.Builder;
 import lombok.Getter;

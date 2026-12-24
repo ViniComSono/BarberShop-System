@@ -1,27 +1,24 @@
 package com.System.BarberShop.infrastructure.adapter.in.dto.request;
-import jakarta.persistence.*;
-import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.Setter;
-import java.time.DayOfWeek;
-import java.time.LocalTime;
-import java.util.List;
+import java.time.LocalDateTime;
+import java.util.UUID;
 
 @Builder
 @Getter
 @Setter
-public class PausasRecorrenteRequest {
+public class PausaRequest {
     @Size(max = 200, message = "O limite máximo de caracteres é 200")
     private String motivo;
     @NotNull
     private Boolean status;
     @NotNull
-    private LocalTime horaInicioRecorrente;
+    private UUID funcionarioId;
     @NotNull
-    private LocalTime horaFimRecorrente;
-    @NotEmpty
-    private List<DayOfWeek> diasRecorrentes;
+    private LocalDateTime horaInicio;
+    @NotNull
+    private LocalDateTime horaFim;
 }

@@ -11,12 +11,12 @@ import lombok.Setter;
 @Setter
 public class FuncionarioRequest {
     @NotBlank
-    private String funcionarioNome;
+    private String nome;
     @NotBlank
-    private String funcionarioTelefone;
+    private String telefone;
     @Email
     @NotBlank
-    private String funcionarioEmail;
+    private String email;
     @NotNull
     private Boolean activeStatus;
 }

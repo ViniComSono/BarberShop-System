@@ -11,12 +11,12 @@ import lombok.Setter;
 @Setter
 public class ClienteRequest {
     @NotBlank
-    private String clienteNome;
+    private String nome;
     @NotBlank
-    private String clienteTelefone;
+    private String telefone;
     @Email
     @NotBlank
-    private String clienteEmail;
+    private String email;
     @NotNull
     private boolean activeStatus;
 }
