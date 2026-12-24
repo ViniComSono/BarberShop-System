@@ -13,7 +13,7 @@ public class AgendamentoResponse {
     private UUID agendamentoId;
     private UUID funcionarioId;
     private UUID clienteId;
-    private List<UUID> itensId;
+    private List<AgendamentoServicoResponse> itensId;
     private LocalDateTime dataHoraInicio;
     private LocalDateTime dataHoraFim;
     private AgendamentoStatus status;

@@ -12,9 +12,9 @@ import java.util.UUID;
 public class FuncionarioUpdate {
     @NotNull
     private UUID funcionarioId;
-    private String funcionarioNome;
-    private String funcionarioTelefone;
+    private String nome;
+    private String telefone;
     @Email
-    private String funcionarioEmail;
+    private String email;
     private boolean activeStatus;
 }

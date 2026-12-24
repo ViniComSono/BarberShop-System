@@ -2,19 +2,18 @@ package com.System.BarberShop.infrastructure.adapter.in.dto.response;
 import lombok.Getter;
 import lombok.Setter;
 import java.time.LocalDateTime;
+import java.util.List;
 import java.util.UUID;
 
 @Getter
 @Setter
 public class ClienteResponseSummary {
     private UUID clienteId;
-    private String clienteNome;
-    private String clienteTelefone;
-    private String clienteEmail;
+    private String nome;
+    private String telefone;
+    private String email;
     private boolean activeStatus;
-
-    //List<Agendamento> agendamentoList;
-
+    List<AgendamentoResponse> agendamentoList;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
 }

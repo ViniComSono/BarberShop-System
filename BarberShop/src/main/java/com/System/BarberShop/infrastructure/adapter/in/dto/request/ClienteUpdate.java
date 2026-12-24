@@ -12,9 +12,9 @@ import java.util.UUID;
 public class ClienteUpdate {
     @NotNull
     private UUID clienteId;
-    private String clienteNome;
-    private String clienteTelefone;
+    private String nome;
+    private String telefone;
     @Email
-    private String clienteEmail;
+    private String email;
     private Boolean activeStatus;
 }
