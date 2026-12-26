@@ -16,5 +16,5 @@ public class FuncionarioUpdate {
     private String telefone;
     @Email
     private String email;
-    private boolean activeStatus;
+    private Boolean activeStatus;
 }

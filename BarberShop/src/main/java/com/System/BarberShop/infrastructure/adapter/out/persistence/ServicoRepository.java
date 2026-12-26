@@ -12,7 +12,7 @@ import java.util.Optional;
 import java.util.UUID;
 
 @Repository
-public interface ServicoWebRepository extends JpaRepository<Servico, UUID> {
+public interface ServicoRepository extends JpaRepository<Servico, UUID> {
     Optional<Servico> findByServicoNomeIgnoreCase(String servicoNome);
     List<Servico> findByServicoNomeContainingIgnoreCase(String servicoNome);
     boolean existsByServicoNomeIgnoreCase(String servicoNome);

@@ -6,6 +6,8 @@ import org.springframework.data.annotation.LastModifiedDate;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
 @NoArgsConstructor
@@ -33,8 +35,13 @@ public class Servico {
     @Column(nullable = false)
     private int duracao;
 
+    @OneToMany(mappedBy = "servico", cascade = CascadeType.PERSIST)
+    @Builder.Default
+    List<AgendamentoServico> agendamentoServico = new ArrayList<>();
+
     @Column(nullable = false)
-    private boolean activeStatus;
+    private Boolean activeStatus;
+
     @CreatedDate
     @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;

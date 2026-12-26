@@ -13,13 +13,14 @@ import java.util.List;
 @Mapper(componentModel = "spring")
 public interface ServicoWebMapper{
     @Mapping(target = "servicoId", ignore = true)
+    @Mapping(target = "agendamentoServico", ignore = true)
     @Mapping(target = "createdAt", ignore = true)
     @Mapping(target = "updatedAt", ignore = true)
      Servico requestToEntity(ServicoRequest request);
 
     @BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
     @Mapping(target = "servicoId", ignore = true)
-    @Mapping(target = "agendamentoList", ignore = true)
+    @Mapping(target = "agendamentoServico", ignore = true)
     @Mapping(target = "createdAt", ignore = true)
     @Mapping(target = "updatedAt", ignore = true)
     void updateEntity(ServicoUpdate request, @MappingTarget Servico entity);

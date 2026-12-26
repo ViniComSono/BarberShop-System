@@ -14,6 +14,7 @@ public class ServicoRequest {
     private String servicoNome;
     @NotNull
     private BigDecimal preco;
+
     private String descricao;
     @NotNull
     private Integer duracao;

@@ -38,6 +38,9 @@ public class ClienteService {
         if(repository.existsByEmailIgnoreCaseAndClienteIdNot(update.getEmail(), update.getClienteId()))
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Já existe um usuário com este E-mail cadastrado");
 
+        if(cliente.getActiveStatus() != update.getActiveStatus())
+            inactiveOrActiveCliente(update.getClienteId());
+
         mapper.updateEntity(update, cliente);
         return mapper.entityToResponse(repository.save(cliente));
     }
@@ -46,10 +49,11 @@ public class ClienteService {
     private void inactiveOrActiveCliente(UUID clienteId){
         Cliente cliente = repository.findById(clienteId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Este Id não corresponde a nenhum usuário cadastrado"));
-        if(cliente.isActiveStatus()) {
+        if(cliente.getActiveStatus()) {
             boolean verification = cliente.getAgendamentoList().stream()
-                    .anyMatch(a -> a.getStatus() == AgendamentoStatus.CONFIRMADO || a.getStatus() == AgendamentoStatus.AGUARDANDO_PAGAMENTO
-                    || a.getStatus() == AgendamentoStatus.EM_ATENDIMENTO);
+                    .anyMatch(a -> a.getStatus() == AgendamentoStatus.CONFIRMADO ||
+                            a.getStatus() == AgendamentoStatus.AGUARDANDO_PAGAMENTO ||
+                            a.getStatus() == AgendamentoStatus.EM_ATENDIMENTO);
 
             if(verification){
                 throw new ResponseStatusException(

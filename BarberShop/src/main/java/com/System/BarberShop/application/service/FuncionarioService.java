@@ -11,7 +11,6 @@ import lombok.NoArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
-
 import java.util.UUID;
 
 @NoArgsConstructor
@@ -37,6 +36,10 @@ public class FuncionarioService {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Já existe um funcionário com este E-mail cadastrado");
         if(repository.existsByTelefoneAndFuncionarioIdNot(update.getTelefone(), update.getFuncionarioId()))
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Já existe um funcionário com este Telefone cadastrado");
+
+        if(funcionario.getActiveStatus() != update.getActiveStatus())
+            InactiveOrActiveFuncionario(update.getFuncionarioId());
+
         mapper.updateEntity(update, funcionario);
         return mapper.entityToResponse(repository.save(funcionario));
     }
@@ -44,10 +47,11 @@ public class FuncionarioService {
     private void InactiveOrActiveFuncionario(UUID funcionarioId){
         Funcionario funcionario =  repository.findById(funcionarioId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Este Id não corresponde a nenhum funcionário cadastrado"));
-        if(funcionario.isActiveStatus()){
+        if(funcionario.getActiveStatus()){
             boolean verification = funcionario.getAgendamentoList().stream()
-                    .anyMatch(a -> a.getStatus() == AgendamentoStatus.CONFIRMADO || a.getStatus() == AgendamentoStatus.AGUARDANDO_PAGAMENTO
-                            || a.getStatus() == AgendamentoStatus.EM_ATENDIMENTO);
+                    .anyMatch(a -> a.getStatus() == AgendamentoStatus.CONFIRMADO ||
+                            a.getStatus() == AgendamentoStatus.AGUARDANDO_PAGAMENTO ||
+                            a.getStatus() == AgendamentoStatus.EM_ATENDIMENTO);
 
             if(verification){
                 throw new ResponseStatusException(

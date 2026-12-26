@@ -35,7 +35,7 @@ public class Cliente {
     private String email;
 
     @Column(name = "active_status", nullable = false)
-    private boolean activeStatus;
+    private Boolean activeStatus;
 
     @OneToMany(mappedBy = "cliente", cascade = CascadeType.MERGE)
     @Builder.Default
