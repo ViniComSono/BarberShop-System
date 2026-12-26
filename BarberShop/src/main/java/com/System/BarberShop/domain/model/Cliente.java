@@ -37,7 +37,7 @@ public class Cliente {
     @Column(name = "active_status", nullable = false)
     private boolean activeStatus;
 
-    @OneToMany(mappedBy = "cliente")
+    @OneToMany(mappedBy = "cliente", cascade = CascadeType.MERGE)
     @Builder.Default
     List<Agendamento> agendamentoList = new ArrayList<>();
 

@@ -8,7 +8,6 @@ public enum AgendamentoStatus {
     CANCELADO_CLIENTE,
     CANCELADO_BARBEIRO,
     NAO_COMPARECEU,
-    REAGENDADO,
     AGUARDANDO_PAGAMENTO,
     EXPIRADO
 }
